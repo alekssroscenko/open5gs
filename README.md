@@ -1,3 +1,5 @@
+Configuration is made on top of 5G CORE READY in Docker made by Boris with some troubleshooting made and integrated radio simulator script to rate limit iperf3 generated traffic flow to investigate UPF user plane traffic flows and changes when user is "on the move" with constant radio coverage and level changes. 
+
 # Open5GS 5G Core in Docker
 
 [Open5GS](https://github.com/open5gs/open5gs) 5G Core Network Functions images ready for Docker.
