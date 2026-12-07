@@ -204,14 +204,43 @@ services:
           - upf.open5gs.org
     extra_hosts:
       docker-host.external-ip: ${DOCKER_HOST_IP}
+    ports:
+      - "10.0.2.15:2152:2152/udp"
+      - "10.0.2.15:8805:8805/udp"
     configs:
       - source: upf_config
         target: /etc/open5gs/custom/upf.yaml
-    ports:
-      - "0.0.0.0:2152:2152/udp"
     privileged: true
     cap_add:
       - NET_ADMIN
+
+
+  node-exporter:
+    image: prom/node-exporter:latest
+    container_name: node-exporter
+    restart: unless-stopped
+    ports:
+      - "9100:9100"
+    networks:
+      - open5gs
+
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:latest
+    container_name: cadvisor
+    restart: unless-stopped
+    privileged: true
+    devices:
+      - /dev/kmsg:/dev/kmsg
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker:/var/lib/docker:ro
+      - /dev/disk:/dev/disk:ro
+    ports:
+      - "8080:8080"
+    networks:
+      - open5gs
 
 networks:
   open5gs:

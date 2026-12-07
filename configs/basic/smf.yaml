@@ -28,3 +28,8 @@ smf:
     - 8.8.8.8
     - 8.8.4.4
   mtu: 1400
+
+  metrics:
+    server:
+      - address: 0.0.0.0
+        port: 9090
