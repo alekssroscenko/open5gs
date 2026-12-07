@@ -1,0 +1,5 @@
+if(EXISTS "/home/alex/UERANSIM/cmake-build-release/nr-tests_tests-b858cb2.cmake")
+  include("/home/alex/UERANSIM/cmake-build-release/nr-tests_tests-b858cb2.cmake")
+else()
+  add_test(nr-tests_NOT_BUILT-b858cb2 nr-tests_NOT_BUILT-b858cb2)
+endif()
